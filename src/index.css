@@ -1,0 +1,153 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --phosphor-green: #33FF33;
+    --phosphor-green-dim: #198019;
+    --phosphor-amber: #FFB000;
+    --phosphor-amber-dim: #8A5E00;
+    --crt-black: #000000;
+    --crt-surface: #040B04;
+  }
+
+  html,
+  body {
+    background-color: #000000;
+    color: #33FF33;
+    font-family: 'VT323', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 20px;
+    line-height: 1.35;
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+  }
+
+  button,
+  input,
+  select,
+  textarea {
+    font-family: inherit;
+  }
+
+  button:focus-visible,
+  input:focus-visible {
+    outline: 2px solid #FFB000;
+    outline-offset: 2px;
+  }
+}
+
+.font-pixel {
+  font-family: 'Press Start 2P', monospace;
+}
+
+.font-terminal {
+  font-family: 'VT323', monospace;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Crisp retro CRT double-line border */
+.crt-frame {
+  border: 2px solid #33FF33;
+  box-shadow: inset 0 0 0 2px #000000, inset 0 0 0 4px #198019;
+  background-color: #000000;
+}
+
+.crt-frame-amber {
+  border: 2px solid #FFB000;
+  box-shadow: inset 0 0 0 2px #000000, inset 0 0 0 4px #8A5E00;
+  background-color: #000000;
+}
+
+/* Very subtle CRT scanlines overlay (non-blocking, high contrast preserved) */
+.crt-scanlines {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0) 0px,
+    rgba(0, 0, 0, 0) 2px,
+    rgba(0, 0, 0, 0.22) 3px,
+    rgba(0, 0, 0, 0.22) 4px
+  );
+}
+
+/* Pixel button styling */
+.pixel-btn {
+  border: 2px solid #33FF33;
+  background-color: #000000;
+  color: #33FF33;
+  transition: background-color 100ms ease, color 100ms ease, border-color 100ms ease, transform 80ms ease;
+  cursor: pointer;
+}
+
+.pixel-btn:hover:not(:disabled) {
+  background-color: #33FF33;
+  color: #000000;
+}
+
+.pixel-btn:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.pixel-btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.pixel-btn-amber {
+  border: 2px solid #FFB000;
+  background-color: #000000;
+  color: #FFB000;
+  transition: background-color 100ms ease, color 100ms ease, border-color 100ms ease, transform 80ms ease;
+  cursor: pointer;
+}
+
+.pixel-btn-amber:hover:not(:disabled) {
+  background-color: #FFB000;
+  color: #000000;
+}
+
+.pixel-btn-amber:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.pixel-btn-amber:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+@keyframes pixel-blink {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+
+.animate-pixel-blink {
+  animation: pixel-blink 1s steps(1, end) infinite;
+}
+
+@keyframes sprite-bob {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-4px); }
+}
+
+.animate-sprite-bob {
+  animation: sprite-bob 0.8s steps(2, end) infinite;
+}
+
+@keyframes cloud-drift {
+  0% { transform: translateX(0px); }
+  100% { transform: translateX(-40px); }
+}
+
+.animate-cloud-drift {
+  animation: cloud-drift 6s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-pixel-blink,
+  .animate-sprite-bob,
+  .animate-cloud-drift {
+    animation: none !important;
+  }
+}

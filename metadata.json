@@ -1,0 +1,6 @@
+{
+  "name": "The College Quest",
+  "description": "A retro 1985 Apple II-inspired text and pixel-art adventure game about surviving 8 semesters of college to graduate.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
